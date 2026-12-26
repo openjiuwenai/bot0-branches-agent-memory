@@ -35,15 +35,16 @@ def _without_mcp_defaults(entry: object) -> object:
     """Drop only host-written fields equal to their implicit stdio defaults."""
     if not isinstance(entry, dict):
         return entry
-    return {
-        key: value
-        for key, value in entry.items()
-        if not (
-            (key == "disabled" and value is False)
-            or (key == "enabled" and value is True)
-            or (key == "transport" and value == "stdio")
-        )
-    }
+    kept = {}
+    for key, value in entry.items():
+        if key == "disabled" and value is False:
+            continue
+        if key == "enabled" and value is True:
+            continue
+        if key == "transport" and value == "stdio":
+            continue
+        kept[key] = value
+    return kept
 
 
 @contextmanager
